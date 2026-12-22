@@ -1,0 +1,5 @@
+/* ATOME : titre de section */
+
+.titre-section {
+  max-width: var(--largeur-titre);
+}

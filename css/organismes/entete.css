@@ -1,0 +1,57 @@
+/* ORGANISME : en-tête (nom, bouton du menu, menu, langues) */
+
+.entete {
+  border-bottom: var(--trait-fin) solid var(--filet);
+}
+
+.entete__contenu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-s) var(--espace-m);
+  padding-block: var(--espace-s);
+}
+
+.entete__nom {
+  padding-block: var(--espace-2xs);
+  font-family: var(--police-titre);
+  font-size: var(--taille-nom);
+  line-height: var(--interligne-h3);
+  text-decoration: none;
+}
+
+.entete__bouton {
+  min-height: var(--entete-bouton-hauteur);
+  padding: var(--espace-2xs) var(--entete-bouton-marge-x);
+  border: var(--trait-fin) solid currentColor;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.entete__navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-s) var(--espace-l);
+}
+
+/* Petit écran : le menu passe dessous et peut se replier */
+@media not all and (min-width: 48rem) {
+  .entete__navigation {
+    flex-basis: 100%;
+  }
+
+  .entete--repliable:not(.entete--ouvert) .entete__navigation {
+    display: none;
+  }
+}
+
+/* Écran plus large : le bouton ne sert plus */
+@media (min-width: 48rem) {
+  .entete__bouton {
+    display: none;
+  }
+}

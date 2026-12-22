@@ -1,0 +1,17 @@
+/* ATOME : lien « Aller au contenu », visible au clavier seulement */
+
+.evitement {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  padding: var(--espace-s) var(--espace-m);
+  background: var(--bordeaux);
+  color: var(--ivoire);
+  transform: translateY(-100%);
+}
+
+.evitement:focus {
+  outline-offset: var(--contour-ecart-interieur);
+  transform: none;
+}

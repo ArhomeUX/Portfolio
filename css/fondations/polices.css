@@ -1,0 +1,17 @@
+/* POLICES : fichiers stockés dans le dossier fonts/.
+   Les graisses indiquent ce que contient chaque fichier :
+   le CSS n'accepte pas de variable ici. */
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("../../fonts/newsreader.woff2") format("woff2");
+  font-weight: 300 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../../fonts/instrument-sans.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}

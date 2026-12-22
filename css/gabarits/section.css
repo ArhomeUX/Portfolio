@@ -1,0 +1,24 @@
+/* GABARIT : section, titre à gauche et contenu à droite sur grand écran */
+
+.section {
+  display: grid;
+  gap: var(--espace-l);
+  padding-block: var(--espace-section);
+  border-top: var(--trait-fin) solid var(--filet);
+}
+
+/* Variante : une seule colonne */
+.section--pleine {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 60rem) {
+  .section:not(.section--pleine) {
+    grid-template-columns: var(--colonnes-5-7);
+    gap: 0;
+  }
+
+  .section:not(.section--pleine) > .titre-section {
+    padding-right: var(--espace-l);
+  }
+}

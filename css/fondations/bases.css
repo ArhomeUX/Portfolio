@@ -1,0 +1,89 @@
+/* BASES : apparence par défaut du texte, des liens et des images */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+body {
+  background: var(--ivoire);
+  color: var(--encre);
+  font-family: var(--police-texte);
+  font-size: var(--taille-texte);
+  line-height: var(--interligne-texte);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--police-titre);
+  font-weight: var(--graisse-normale);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font-size: var(--taille-h1);
+  font-weight: var(--graisse-fine);
+  line-height: var(--interligne-h1);
+  letter-spacing: var(--lettres-h1);
+}
+
+h2 {
+  font-size: var(--taille-h2);
+  line-height: var(--interligne-h2);
+  letter-spacing: var(--lettres-h2);
+}
+
+h3 {
+  font-size: var(--taille-h3);
+  line-height: var(--interligne-h3);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: var(--soulignement-ecart);
+}
+
+a:hover {
+  text-decoration-thickness: var(--soulignement-epais);
+}
+
+/* Contour de l'élément sélectionné au clavier */
+:focus-visible {
+  outline: var(--contour-epaisseur) solid currentColor;
+  outline-offset: var(--contour-ecart);
+}
+
+/* Pas d'animation si le visiteur l'a demandé dans ses réglages */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

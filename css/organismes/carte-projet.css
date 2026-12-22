@@ -1,0 +1,43 @@
+/* ORGANISME : carte projet, et la liste qui les rassemble */
+
+.liste-projets {
+  display: grid;
+  gap: var(--espace-section);
+}
+
+.carte-projet {
+  position: relative;
+  display: grid;
+  gap: var(--espace-m);
+}
+
+.carte-projet__texte {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--espace-m);
+  padding-top: var(--espace-s);
+}
+
+/* Toute la carte est cliquable grâce à son lien */
+.carte-projet .lien-fleche::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+@media (min-width: 60rem) {
+  .carte-projet {
+    grid-template-columns: var(--colonnes-7-5);
+    gap: var(--espace-l);
+  }
+
+  /* Une carte sur deux place son image à droite */
+  .liste-projets > :nth-child(even) .carte-projet {
+    grid-template-columns: var(--colonnes-5-7);
+  }
+
+  .liste-projets > :nth-child(even) .figure {
+    order: 1;
+  }
+}

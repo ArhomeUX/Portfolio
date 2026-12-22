@@ -48,7 +48,7 @@ Après : <img src="images/projet-1-couverture.jpg" alt="Ce que montre l'image" w
 
 ### Changer une couleur ou un espacement
 
-Tout se trouve en haut de `css/style.css`, dans la partie « Réglages ». Par exemple, modifiez `--bordeaux` pour changer la couleur d'accent partout.
+Toutes les valeurs du site se trouvent dans `css/fondations/tokens.css`, comme les variables dans Figma. Par exemple, modifiez `--bordeaux` pour changer la couleur d'accent partout.
 
 ### Ajouter votre email, votre LinkedIn et votre CV
 

@@ -1,0 +1,20 @@
+/* MOLÉCULE : liens du menu principal */
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--espace-m);
+}
+
+.menu a {
+  display: block;
+  padding-block: var(--espace-xs);
+  text-decoration: none;
+}
+
+.menu a:hover,
+.menu a[aria-current] {
+  text-decoration: underline;
+  text-decoration-color: var(--bordeaux);
+  text-decoration-thickness: var(--soulignement-epais);
+}

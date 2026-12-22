@@ -1,0 +1,8 @@
+/* ATOME : texte d'introduction, plus grand que le texte courant */
+
+.chapeau {
+  max-width: var(--largeur-chapeau);
+  font-family: var(--police-titre);
+  font-size: var(--taille-chapeau);
+  line-height: var(--interligne-chapeau);
+}

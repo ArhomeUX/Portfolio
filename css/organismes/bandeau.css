@@ -1,0 +1,13 @@
+/* ORGANISME : bandeau bordeaux (contact ou projet suivant) */
+
+.bandeau {
+  background: var(--bordeaux);
+  color: var(--ivoire);
+}
+
+.bandeau__contenu {
+  display: grid;
+  justify-items: start;
+  gap: var(--espace-l);
+  padding-block: var(--espace-section);
+}

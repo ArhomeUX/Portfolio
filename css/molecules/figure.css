@@ -1,0 +1,34 @@
+/* MOLÉCULE : image et sa légende */
+
+.figure {
+  width: 100%;
+}
+
+.figure img {
+  width: 100%;
+}
+
+.figure figcaption {
+  margin-top: var(--espace-s);
+  color: var(--encre-douce);
+  font-size: var(--taille-petite);
+}
+
+/* Cadre affiché tant que l'image manque */
+.figure__vide {
+  display: grid;
+  place-items: center;
+  aspect-ratio: var(--proportion-image);
+  padding: var(--espace-m);
+  background: var(--ivoire-fonce);
+  text-align: center;
+}
+
+/* Variante : grande image en haut d'une étude de cas */
+.figure--large {
+  margin-bottom: var(--espace-section);
+}
+
+.figure--large .figure__vide {
+  aspect-ratio: var(--proportion-image-large);
+}

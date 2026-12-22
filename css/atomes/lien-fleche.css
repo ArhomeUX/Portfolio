@@ -1,0 +1,21 @@
+/* ATOME : lien suivi d'une flèche */
+
+.lien-fleche {
+  color: var(--bordeaux);
+  font-weight: var(--graisse-forte);
+}
+
+.lien-fleche::after {
+  content: "";
+  display: inline-block;
+  width: var(--fleche-largeur);
+  height: var(--fleche-hauteur);
+  margin-left: var(--fleche-ecart);
+  background: currentColor;
+  mask: var(--fleche-dessin) center / contain no-repeat;
+  transition: transform var(--duree-courte);
+}
+
+.lien-fleche:hover::after {
+  transform: translateX(var(--fleche-deplacement));
+}

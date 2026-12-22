@@ -1,0 +1,34 @@
+/* ATOME : bouton */
+
+.bouton {
+  display: inline-block;
+  padding: var(--bouton-marge-y) var(--bouton-marge-x);
+  border: var(--trait-fin) solid var(--bordeaux);
+  background: var(--bordeaux);
+  color: var(--ivoire);
+  text-decoration: none;
+}
+
+.bouton:hover {
+  background: transparent;
+  color: var(--bordeaux);
+}
+
+.bouton:focus-visible {
+  outline-color: var(--encre);
+}
+
+/* Variante sur fond bordeaux */
+.bouton--clair {
+  border-color: var(--ivoire);
+  background: var(--ivoire);
+  color: var(--bordeaux);
+}
+
+.bouton--clair:hover {
+  color: var(--ivoire);
+}
+
+.bouton--clair:focus-visible {
+  outline-color: var(--ivoire);
+}

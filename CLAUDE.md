@@ -36,32 +36,52 @@ Il peut être visible publiquement sur GitHub : ne rien y écrire de personnel o
 - **Développer des composants propres** : un seul rôle, un nom explicite en français, un code lisible et commenté.
 - **Réutiliser systématiquement** : dès qu'un élément sert plusieurs fois, il devient un composant. Avant d'en créer un, consulter la liste ci-dessous.
 - **Prévoir une variante** (`.bouton--clair`) plutôt que de recréer un composant ou de copier son style.
-- **Pas de style dans les pages** : ni attribut `style`, ni balise `<style>`. Tout est dans `css/style.css`.
-- **Utiliser les réglages** définis en haut de `css/style.css` pour les couleurs, les polices et les espacements.
+- **Pas de style dans les pages** : ni attribut `style`, ni balise `<style>`. Tout est dans le dossier `css/`.
+- **Aucune valeur en dur** : couleurs, tailles, espacements, épaisseurs, proportions et durées sont des variables, définies dans `css/fondations/tokens.css`. Réutiliser une variable existante avant d'en créer une. Seules exceptions :
+  - les seuils d'écran dans `@media` (`48rem` et `60rem` uniquement) et les graisses dans `polices.css`, où le CSS n'accepte pas de variable ;
+  - les valeurs neutres ou de fonctionnement : `0`, `100%`, `1fr`, `auto`, `none`, `order`, `z-index`, et la technique qui masque `.invisible`.
 - **Garder la même structure HTML** pour un composant sur toutes les pages. L'en-tête et le pied de page sont recopiés dans chaque page : reporter toute modification dans les 12 pages.
 - **Tenir cette liste à jour.**
 
-| Composant | Classe | Variantes |
-|---|---|---|
-| Lien « Aller au contenu » | `.evitement` | |
-| En-tête | `.entete` | |
-| Menu | `.menu` | |
-| Sélecteur de langue | `.langues` | |
-| Ouverture de page | `.ouverture` | |
-| Section | `.section` | `--pleine` |
-| Titre de section | `.titre-section` | |
-| Colonne de texte | `.texte` | |
-| Texte d'introduction | `.chapeau` | |
-| Bouton | `.bouton` | `--clair` (sur fond bordeaux) |
-| Lien fléché | `.lien-fleche` | |
-| Numéro de projet | `.numero` | |
-| Liste et carte projet | `.liste-projets`, `.carte-projet` | |
-| Fiche (libellé et valeur) | `.fiche` | |
-| Image légendée | `.figure` | `--large` |
-| Étapes | `.etapes` | |
-| Texte à compléter | `.a-completer` | |
-| Bandeau bordeaux | `.bandeau` | |
-| Pied de page | `.pied` | |
+### Atomic design
+
+Le style est rangé par niveau, un fichier par composant :
+
+1. **Fondations** (`css/fondations/`) : tokens (les variables), polices, bases.
+2. **Atomes** (`css/atomes/`) : les plus petits éléments, comme un bouton.
+3. **Molécules** (`css/molecules/`) : de petits groupes d'éléments, comme un menu.
+4. **Organismes** (`css/organismes/`) : les grands blocs, comme l'en-tête.
+5. **Gabarits** (`css/gabarits/`) : la structure des pages.
+
+Les pages sont les fichiers HTML. Elles n'appellent que `css/style.css`, le sommaire qui charge tous les autres fichiers.
+
+Un fichier contient tout son composant : variantes, survol, clavier et adaptations aux écrans. Quand un bloc ajuste un élément qu'il contient, la règle va dans le fichier du bloc.
+
+**Pour ajouter un composant** : vérifier qu'il n'existe pas, choisir son niveau, créer son fichier, l'appeler dans `css/style.css`, puis compléter la liste ci-dessous.
+
+| Niveau | Composant | Fichier | Classe | Variantes |
+|---|---|---|---|---|
+| Atome | Texte pour lecteurs d'écran | `atomes/invisible.css` | `.invisible` | |
+| Atome | Lien « Aller au contenu » | `atomes/evitement.css` | `.evitement` | |
+| Atome | Titre de section | `atomes/titre-section.css` | `.titre-section` | |
+| Atome | Texte d'introduction | `atomes/chapeau.css` | `.chapeau` | |
+| Atome | Numéro de projet | `atomes/numero.css` | `.numero` | |
+| Atome | Bouton | `atomes/bouton.css` | `.bouton` | `--clair` (sur fond bordeaux) |
+| Atome | Lien fléché | `atomes/lien-fleche.css` | `.lien-fleche` | |
+| Atome | Texte à compléter | `atomes/a-completer.css` | `.a-completer` | |
+| Molécule | Menu | `molecules/menu.css` | `.menu` | |
+| Molécule | Sélecteur de langue | `molecules/langues.css` | `.langues` | |
+| Molécule | Fiche (libellé et valeur) | `molecules/fiche.css` | `.fiche` | |
+| Molécule | Image légendée | `molecules/figure.css` | `.figure` | `--large` |
+| Molécule | Étapes | `molecules/etapes.css` | `.etapes` | |
+| Organisme | En-tête | `organismes/entete.css` | `.entete` | `--repliable`, `--ouvert` (ajoutées par `js/main.js`) |
+| Organisme | Liste et carte projet | `organismes/carte-projet.css` | `.liste-projets`, `.carte-projet` | |
+| Organisme | Bandeau bordeaux | `organismes/bandeau.css` | `.bandeau` | |
+| Organisme | Pied de page | `organismes/pied.css` | `.pied` | |
+| Gabarit | Largeur du site | `gabarits/conteneur.css` | `.conteneur` | |
+| Gabarit | Ouverture de page | `gabarits/ouverture.css` | `.ouverture` | |
+| Gabarit | Section | `gabarits/section.css` | `.section` | `--pleine` |
+| Gabarit | Colonne de texte | `gabarits/texte.css` | `.texte` | |
 
 ## Organisation des fichiers
 
@@ -72,7 +92,7 @@ Il peut être visible publiquement sur GitHub : ne rien y écrire de personnel o
 | `a-propos.html` | `en/about.html` |
 | `contact.html` | `en/contact.html` |
 
-- `css/style.css` : apparence de tout le site.
+- `css/style.css` : sommaire du style. Les composants sont dans les sous-dossiers de `css/`.
 - `js/main.js` : menu sur téléphone.
 - `fonts/` : polices Newsreader et Instrument Sans, avec leurs licences.
 - `images/` : visuels du site.

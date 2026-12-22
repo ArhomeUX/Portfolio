@@ -1,0 +1,15 @@
+/* MOLÉCULE : sélecteur de langue */
+
+.langues {
+  display: flex;
+  align-items: center;
+}
+
+.langues a,
+.langues__active {
+  padding: var(--espace-xs) var(--espace-2xs);
+}
+
+.langues__active {
+  font-weight: var(--graisse-forte);
+}

@@ -1,0 +1,15 @@
+/* ORGANISME : pied de page */
+
+.pied__contenu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--espace-s) var(--espace-l);
+  padding-block: var(--espace-m);
+  font-size: var(--taille-petite);
+}
+
+.pied a {
+  display: inline-block;
+  padding-block: var(--espace-3xs);
+}

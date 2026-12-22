@@ -1,0 +1,106 @@
+/* ==========================================================
+   TOKENS : toutes les valeurs du site (couleurs, polices, espacements…).
+   Modifiez une valeur ici, tout le site suit.
+
+   Seuils d'écran : le CSS n'accepte pas de variable dans @media.
+   Deux valeurs seulement, à garder identiques dans tous les fichiers :
+   - 48rem (768 px) : le menu passe sur une ligne
+   - 60rem (960 px) : la mise en page passe sur deux colonnes
+   ========================================================== */
+
+:root {
+  /* --- Couleurs --- */
+  --ivoire: #f7f3ea;
+  --ivoire-fonce: #e9e2d3;
+  --encre: #1f1b18;
+  --encre-douce: #5e554d;
+  --bordeaux: #6e1423;
+  --filet: #cfc5b4;
+  --surligneur: #f6df8e;
+
+  /* --- Texte : polices --- */
+  --police-titre: "Newsreader", Georgia, serif;
+  --police-texte: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+
+  /* --- Texte : tailles (minimum, taille fluide, maximum) --- */
+  --taille-petite: 0.9375rem;
+  --taille-texte: 1.0625rem;
+  --taille-nom: 1.5rem;
+  --taille-chapeau: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --taille-h3: clamp(1.5rem, 1.3rem + 0.9vw, 2.125rem);
+  --taille-h2: clamp(2rem, 1.6rem + 1.8vw, 3.25rem);
+  --taille-h1: clamp(2.625rem, 1.4rem + 5.4vw, 6.25rem);
+  --taille-numero: clamp(4.5rem, 3rem + 7vw, 9rem);
+
+  /* --- Texte : graisses --- */
+  --graisse-fine: 300;
+  --graisse-normale: 400;
+  --graisse-forte: 600;
+
+  /* --- Texte : interlignes --- */
+  --interligne-numero: 0.8;
+  --interligne-h1: 1.02;
+  --interligne-h2: 1.1;
+  --interligne-h3: 1.2;
+  --interligne-chapeau: 1.45;
+  --interligne-texte: 1.6;
+
+  /* --- Texte : espacement entre les lettres --- */
+  --lettres-numero: -0.04em;
+  --lettres-h1: -0.025em;
+  --lettres-h2: -0.015em;
+
+  /* --- Espacements, du plus petit au plus grand --- */
+  --espace-3xs: 0.25rem;
+  --espace-2xs: 0.5rem;
+  --espace-xs: 0.625rem;
+  --espace-s: 0.75rem;
+  --espace-m: 1.5rem;
+  --espace-l: 3rem;
+  --espace-ouverture: clamp(3rem, 8vw, 7rem);
+  --espace-section: clamp(4rem, 2.5rem + 6vw, 8rem);
+  --marge-page: clamp(1.25rem, 5vw, 5rem);
+
+  /* --- Largeurs --- */
+  --largeur-site: 90rem;
+  --largeur-texte: 42rem;
+  --largeur-chapeau: 36rem;
+  --largeur-titre: 18em;
+
+  /* --- Traits et contours --- */
+  --trait-fin: 1px;
+  --soulignement-epais: 2px;
+  --soulignement-ecart: 0.25em;
+  --contour-epaisseur: 3px;
+  --contour-ecart: 4px;
+  --contour-ecart-interieur: -6px;
+
+  /* --- Grilles et proportions --- */
+  --colonnes-5-7: 5fr 7fr;
+  --colonnes-7-5: 7fr 5fr;
+  --decalage-ouverture: 41.666%;
+  --proportion-image: 4 / 3;
+  --proportion-image-large: 16 / 9;
+
+  /* --- Mouvement --- */
+  --duree-courte: 0.2s;
+
+  /* --- Valeurs propres à un composant --- */
+  --bouton-marge-y: 0.875rem;
+  --bouton-marge-x: 1.75rem;
+
+  --entete-bouton-hauteur: 2.75rem;
+  --entete-bouton-marge-x: 1rem;
+
+  --fiche-libelle-largeur: 6rem;
+  --etape-largeur-min: 15rem;
+
+  --surlignage-marge-y: 0.1em;
+  --surlignage-marge-x: 0.3em;
+
+  --fleche-largeur: 1.25em;
+  --fleche-hauteur: 0.75em;
+  --fleche-ecart: 0.5em;
+  --fleche-deplacement: 0.25em;
+  --fleche-dessin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12'%3E%3Cpath d='M0 6h18M13 1l5 5-5 5' fill='none' stroke='%23000' stroke-width='1.75'/%3E%3C/svg%3E");
+}

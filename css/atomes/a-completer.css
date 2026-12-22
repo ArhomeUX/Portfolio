@@ -1,0 +1,9 @@
+/* ATOME : texte à compléter, à faire disparaître avant publication */
+
+.a-completer {
+  padding: var(--surlignage-marge-y) var(--surlignage-marge-x);
+  background: var(--surligneur);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  color: var(--encre);
+}

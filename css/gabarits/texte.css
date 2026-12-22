@@ -1,0 +1,7 @@
+/* GABARIT : colonne de texte, avec des lignes pas trop longues */
+
+.texte {
+  display: grid;
+  gap: var(--espace-m);
+  max-width: var(--largeur-texte);
+}

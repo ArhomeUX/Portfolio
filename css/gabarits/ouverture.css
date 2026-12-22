@@ -1,0 +1,22 @@
+/* GABARIT : grand titre et introduction en haut de chaque page */
+
+.ouverture {
+  padding-block: var(--espace-ouverture) var(--espace-section);
+}
+
+.ouverture .numero {
+  margin-bottom: var(--espace-l);
+}
+
+.ouverture__suite {
+  display: grid;
+  gap: var(--espace-m);
+  justify-items: start;
+  margin-top: var(--espace-l);
+}
+
+@media (min-width: 60rem) {
+  .ouverture__suite {
+    margin-left: var(--decalage-ouverture);
+  }
+}

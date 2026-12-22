@@ -1,0 +1,20 @@
+/* MOLÉCULE : étapes numérotées de la démarche */
+
+.etapes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--etape-largeur-min)), 1fr));
+  gap: var(--espace-l);
+  counter-reset: etape;
+}
+
+.etapes li {
+  display: grid;
+  align-content: start;
+  gap: var(--espace-s);
+  counter-increment: etape;
+}
+
+.etapes h3::before {
+  content: counter(etape) ". ";
+  color: var(--bordeaux);
+}
