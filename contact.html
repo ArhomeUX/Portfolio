@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact – Mathilde, UX designer</title>
+  <meta name="description" content="Contacter Mathilde, UX designer.">
+  <!-- Cache le site aux moteurs de recherche. À retirer quand tous les textes sont prêts (voir README.md). -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- En-tête : identique sur toutes les pages -->
+  <header class="entete">
+    <div class="conteneur entete__contenu">
+      <a class="entete__nom" href="index.html">Mathilde</a>
+      <button class="entete__bouton" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+      <div class="entete__navigation" id="navigation">
+        <nav aria-label="Menu principal">
+          <ul class="menu">
+            <li><a href="index.html#projets">Projets</a></li>
+            <li><a href="a-propos.html">À propos</a></li>
+            <li><a href="contact.html" aria-current="page">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="langues">
+          <span class="langues__active">FR</span>
+          <span aria-hidden="true">/</span>
+          <a href="en/contact.html" lang="en" hreflang="en">EN<span class="invisible"> – English version</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+    <div class="conteneur">
+      <div class="ouverture">
+        <h1>Contact</h1>
+        <div class="ouverture__suite">
+          <p class="chapeau">Un poste, une question sur un projet ? Écrivez-moi.</p>
+          <!-- Pour créer les liens, remplacez les textes à compléter par :
+               <a href="mailto:adresse@exemple.fr">adresse@exemple.fr</a>
+               <a href="https://www.linkedin.com/in/votre-profil/">Mon profil LinkedIn</a> -->
+          <dl class="fiche">
+            <div class="fiche__ligne">
+              <dt>Email</dt>
+              <dd><span class="a-completer">[À COMPLÉTER : votre adresse email professionnelle]</span></dd>
+            </div>
+            <div class="fiche__ligne">
+              <dt>LinkedIn</dt>
+              <dd><span class="a-completer">[À COMPLÉTER : lien vers votre profil]</span></dd>
+            </div>
+            <div class="fiche__ligne">
+              <dt>Lieu</dt>
+              <dd><span class="a-completer">[À COMPLÉTER : ville et télétravail éventuel]</span></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Pied de page : identique sur toutes les pages -->
+  <footer class="pied">
+    <div class="conteneur pied__contenu">
+      <p>Mathilde, UX designer</p>
+      <a href="#contenu">Revenir en haut</a>
+    </div>
+  </footer>
+</body>
+</html>

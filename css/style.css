@@ -1,0 +1,556 @@
+/* ==========================================================
+   FEUILLE DE STYLE COMMUNE
+
+   1. Réglages    couleurs, polices, espacements
+   2. Bases       texte, liens, images
+   3. Mise en page
+   4. Composants  un bloc par composant, réutilisé partout
+   ========================================================== */
+
+
+/* 1. RÉGLAGES : modifiez une valeur ici, tout le site suit. */
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("../fonts/newsreader.woff2") format("woff2");
+  font-weight: 300 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../fonts/instrument-sans.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+:root {
+  /* Couleurs */
+  --ivoire: #f7f3ea;
+  --ivoire-fonce: #e9e2d3;
+  --encre: #1f1b18;
+  --encre-douce: #5e554d;
+  --bordeaux: #6e1423;
+  --filet: #cfc5b4;
+  --surligneur: #f6df8e;
+
+  /* Polices */
+  --police-titre: "Newsreader", Georgia, serif;
+  --police-texte: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+
+  /* Tailles de texte : minimum, taille fluide, maximum */
+  --taille-petite: 0.9375rem;
+  --taille-texte: 1.0625rem;
+  --taille-chapeau: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --taille-h3: clamp(1.5rem, 1.3rem + 0.9vw, 2.125rem);
+  --taille-h2: clamp(2rem, 1.6rem + 1.8vw, 3.25rem);
+  --taille-h1: clamp(2.625rem, 1.4rem + 5.4vw, 6.25rem);
+
+  /* Espacements */
+  --espace-s: 0.75rem;
+  --espace-m: 1.5rem;
+  --espace-l: 3rem;
+  --espace-section: clamp(4rem, 2.5rem + 6vw, 8rem);
+  --marge-page: clamp(1.25rem, 5vw, 5rem);
+}
+
+
+/* 2. BASES */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+body {
+  background: var(--ivoire);
+  color: var(--encre);
+  font-family: var(--police-texte);
+  font-size: var(--taille-texte);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--police-titre);
+  font-weight: 400;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font-size: var(--taille-h1);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  font-size: var(--taille-h2);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  font-size: var(--taille-h3);
+  line-height: 1.2;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Contour de l'élément sélectionné au clavier */
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+
+/* 3. MISE EN PAGE */
+
+.conteneur {
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: var(--marge-page);
+}
+
+/* Grand titre en haut de chaque page */
+.ouverture {
+  padding-block: clamp(3rem, 8vw, 7rem) var(--espace-section);
+}
+
+.ouverture__suite {
+  display: grid;
+  gap: var(--espace-m);
+  justify-items: start;
+  margin-top: var(--espace-l);
+}
+
+/* Section : titre à gauche, contenu à droite sur grand écran */
+.section {
+  display: grid;
+  gap: var(--espace-l);
+  padding-block: var(--espace-section);
+  border-top: 1px solid var(--filet);
+}
+
+/* Section sur une seule colonne */
+.section--pleine {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Colonne de texte : espace entre les éléments, lignes pas trop longues */
+.texte {
+  display: grid;
+  gap: var(--espace-m);
+  max-width: 42rem;
+}
+
+.chapeau {
+  max-width: 36rem;
+  font-family: var(--police-titre);
+  font-size: var(--taille-chapeau);
+  line-height: 1.45;
+}
+
+/* Texte lu par les lecteurs d'écran, invisible à l'écran */
+.invisible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 60rem) {
+  .ouverture__suite {
+    margin-left: 41.666%;
+  }
+
+  .section:not(.section--pleine) {
+    grid-template-columns: 5fr 7fr;
+    gap: 0;
+  }
+
+  .section:not(.section--pleine) > .titre-section {
+    padding-right: var(--espace-l);
+  }
+}
+
+
+/* 4. COMPOSANTS */
+
+/* --- Lien « Aller au contenu » : visible au clavier seulement --- */
+.evitement {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  padding: var(--espace-s) var(--espace-m);
+  background: var(--bordeaux);
+  color: var(--ivoire);
+  transform: translateY(-100%);
+}
+
+.evitement:focus {
+  outline-offset: -6px;
+  transform: none;
+}
+
+/* --- En-tête --- */
+.entete {
+  border-bottom: 1px solid var(--filet);
+}
+
+.entete__contenu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-s) var(--espace-m);
+  padding-block: var(--espace-s);
+}
+
+.entete__nom {
+  padding-block: 0.5rem;
+  font-family: var(--police-titre);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.entete__bouton {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid currentColor;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.entete__navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-s) var(--espace-l);
+}
+
+@media (max-width: 47.99rem) {
+  .entete__navigation {
+    flex-basis: 100%;
+  }
+
+  .entete--repliable:not(.entete--ouvert) .entete__navigation {
+    display: none;
+  }
+}
+
+/* Le bouton ne sert que sur petit écran */
+@media (min-width: 48rem) {
+  .entete__bouton {
+    display: none;
+  }
+}
+
+/* --- Menu --- */
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--espace-m);
+}
+
+.menu a {
+  display: block;
+  padding-block: 0.625rem;
+  text-decoration: none;
+}
+
+.menu a:hover,
+.menu a[aria-current] {
+  text-decoration: underline;
+  text-decoration-color: var(--bordeaux);
+  text-decoration-thickness: 2px;
+}
+
+/* --- Sélecteur de langue --- */
+.langues {
+  display: flex;
+  align-items: center;
+}
+
+.langues a,
+.langues__active {
+  padding: 0.625rem 0.5rem;
+}
+
+.langues__active {
+  font-weight: 600;
+}
+
+/* --- Bouton --- */
+.bouton {
+  display: inline-block;
+  padding: 0.875rem 1.75rem;
+  border: 1px solid var(--bordeaux);
+  background: var(--bordeaux);
+  color: var(--ivoire);
+  text-decoration: none;
+}
+
+.bouton:hover {
+  background: transparent;
+  color: var(--bordeaux);
+}
+
+.bouton:focus-visible {
+  outline-color: var(--encre);
+}
+
+/* Variante sur fond bordeaux */
+.bouton--clair {
+  border-color: var(--ivoire);
+  background: var(--ivoire);
+  color: var(--bordeaux);
+}
+
+.bouton--clair:hover {
+  color: var(--ivoire);
+}
+
+.bouton--clair:focus-visible {
+  outline-color: var(--ivoire);
+}
+
+/* --- Lien fléché --- */
+.lien-fleche {
+  color: var(--bordeaux);
+  font-weight: 600;
+}
+
+.lien-fleche::after {
+  content: "";
+  display: inline-block;
+  width: 1.25em;
+  height: 0.75em;
+  margin-left: 0.5em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12'%3E%3Cpath d='M0 6h18M13 1l5 5-5 5' fill='none' stroke='%23000' stroke-width='1.75'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 0.2s;
+}
+
+.lien-fleche:hover::after {
+  transform: translateX(0.25em);
+}
+
+/* --- Titre de section --- */
+.titre-section {
+  max-width: 18em;
+}
+
+/* --- Numéro de projet, comme un numéro de lot --- */
+.numero {
+  color: var(--bordeaux);
+  font-family: var(--police-titre);
+  font-size: clamp(4.5rem, 3rem + 7vw, 9rem);
+  font-weight: 300;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+}
+
+.ouverture .numero {
+  margin-bottom: var(--espace-l);
+}
+
+/* --- Carte projet --- */
+.liste-projets {
+  display: grid;
+  gap: var(--espace-section);
+}
+
+.carte-projet {
+  position: relative;
+  display: grid;
+  gap: var(--espace-m);
+}
+
+.carte-projet__texte {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--espace-m);
+  padding-top: var(--espace-s);
+}
+
+/* Toute la carte est cliquable grâce à son lien */
+.carte-projet .lien-fleche::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+@media (min-width: 60rem) {
+  .carte-projet {
+    grid-template-columns: 7fr 5fr;
+    gap: var(--espace-l);
+  }
+
+  /* Une carte sur deux place son image à droite */
+  .liste-projets > :nth-child(even) .carte-projet {
+    grid-template-columns: 5fr 7fr;
+  }
+
+  .liste-projets > :nth-child(even) .figure {
+    order: 1;
+  }
+}
+
+/* --- Fiche projet : rôle, équipe, durée, outils --- */
+.fiche {
+  width: 100%;
+  border-top: 1px solid var(--filet);
+}
+
+.fiche__ligne {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: var(--espace-m);
+  padding-block: var(--espace-s);
+  border-bottom: 1px solid var(--filet);
+}
+
+.fiche dt {
+  color: var(--encre-douce);
+}
+
+/* --- Image légendée --- */
+.figure {
+  width: 100%;
+}
+
+.figure img {
+  width: 100%;
+}
+
+.figure figcaption {
+  margin-top: var(--espace-s);
+  color: var(--encre-douce);
+  font-size: var(--taille-petite);
+}
+
+/* Cadre affiché tant que l'image manque */
+.figure__vide {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  padding: var(--espace-m);
+  background: var(--ivoire-fonce);
+  text-align: center;
+}
+
+.figure--large {
+  margin-bottom: var(--espace-section);
+}
+
+.figure--large .figure__vide {
+  aspect-ratio: 16 / 9;
+}
+
+/* --- Étapes de la démarche --- */
+.etapes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--espace-l);
+  counter-reset: etape;
+}
+
+.etapes li {
+  display: grid;
+  align-content: start;
+  gap: var(--espace-s);
+  counter-increment: etape;
+}
+
+.etapes h3::before {
+  content: counter(etape) ". ";
+  color: var(--bordeaux);
+}
+
+/* --- Texte à compléter : à faire disparaître avant publication --- */
+.a-completer {
+  padding: 0.1em 0.3em;
+  background: var(--surligneur);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  color: var(--encre);
+}
+
+/* --- Bandeau bordeaux : contact ou projet suivant --- */
+.bandeau {
+  background: var(--bordeaux);
+  color: var(--ivoire);
+}
+
+.bandeau__contenu {
+  display: grid;
+  justify-items: start;
+  gap: var(--espace-l);
+  padding-block: var(--espace-section);
+}
+
+/* --- Pied de page --- */
+.pied__contenu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--espace-s) var(--espace-l);
+  padding-block: var(--espace-m);
+  font-size: var(--taille-petite);
+}
+
+.pied a {
+  display: inline-block;
+  padding-block: 0.25rem;
+}
+
+
+/* Pas d'animation si le visiteur l'a demandé dans ses réglages */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
