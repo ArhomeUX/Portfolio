@@ -1,22 +1,38 @@
-/* ORGANISME : carte projet, et la liste qui les rassemble */
+/* ORGANISME : carte projet (panneau de couleur et texte), et la liste qui les rassemble */
 
 .liste-projets {
   display: grid;
-  gap: var(--espace-section);
+  gap: var(--espace-cartes);
 }
 
 .carte-projet {
   position: relative;
   display: grid;
-  gap: var(--espace-m);
+  background: var(--papier-fonce);
+}
+
+/* Le numéro se pose dans le coin du panneau de couleur */
+.carte-projet .numero {
+  position: absolute;
+  top: var(--numero-haut);
+  left: var(--numero-gauche);
+  color: var(--papier);
 }
 
 .carte-projet__texte {
   display: grid;
-  align-content: start;
+  align-content: center;
   justify-items: start;
   gap: var(--espace-m);
-  padding-top: var(--espace-s);
+  padding: var(--carte-marge);
+}
+
+.carte-projet__resume {
+  color: var(--texte-doux);
+}
+
+.carte-projet .fiche {
+  margin-top: var(--espace-s);
 }
 
 /* Toute la carte est cliquable grâce à son lien */
@@ -29,15 +45,6 @@
 @media (min-width: 60rem) {
   .carte-projet {
     grid-template-columns: var(--colonnes-7-5);
-    gap: var(--espace-l);
-  }
-
-  /* Une carte sur deux place son image à droite */
-  .liste-projets > :nth-child(even) .carte-projet {
-    grid-template-columns: var(--colonnes-5-7);
-  }
-
-  .liste-projets > :nth-child(even) .figure {
-    order: 1;
+    min-height: var(--carte-hauteur);
   }
 }

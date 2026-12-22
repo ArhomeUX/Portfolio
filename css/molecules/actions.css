@@ -1,0 +1,8 @@
+/* MOLÉCULE : actions côte à côte (un bouton et un lien) */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-m) var(--espace-l);
+}

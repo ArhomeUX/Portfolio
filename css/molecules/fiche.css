@@ -1,4 +1,4 @@
-/* MOLÉCULE : fiche en lignes, un libellé et sa valeur */
+/* MOLÉCULE : fiche, un libellé en capitales et sa valeur */
 
 .fiche {
   width: 100%;
@@ -7,12 +7,79 @@
 
 .fiche__ligne {
   display: grid;
-  grid-template-columns: var(--fiche-libelle-largeur) 1fr;
-  gap: var(--espace-m);
-  padding-block: var(--espace-s);
+  align-content: start;
+  gap: var(--espace-2xs);
+  padding-block: var(--espace-m);
   border-bottom: var(--trait-fin) solid var(--filet);
 }
 
 .fiche dt {
-  color: var(--encre-douce);
+  color: var(--texte-doux);
+  font-size: var(--taille-etiquette);
+  font-weight: var(--graisse-etiquette);
+  line-height: var(--interligne-etiquette);
+  letter-spacing: var(--lettres-etiquette);
+  text-transform: uppercase;
+}
+
+.fiche dd {
+  overflow-wrap: anywhere;
+}
+
+/* Variante : deux colonnes, dans une carte projet */
+.fiche--compacte {
+  display: grid;
+  grid-template-columns: var(--colonnes-2);
+  gap: var(--espace-m);
+  padding-top: var(--espace-m);
+}
+
+.fiche--compacte .fiche__ligne {
+  padding-block: 0;
+  border-bottom: none;
+}
+
+.fiche--compacte dd {
+  font-size: var(--taille-petite);
+}
+
+/* Variante : cases côte à côte sur toute la largeur, en haut d'une étude de cas */
+.fiche--colonnes {
+  padding-inline: var(--marge-page);
+}
+
+.fiche--colonnes .fiche__ligne:last-child {
+  border-bottom: none;
+}
+
+.fiche--colonnes dd {
+  font-size: var(--taille-petite);
+  font-weight: var(--graisse-etiquette);
+}
+
+@media (min-width: 48rem) {
+  .fiche:not(.fiche--compacte, .fiche--colonnes) .fiche__ligne {
+    grid-template-columns: var(--fiche-libelle-largeur) minmax(0, 1fr);
+    gap: var(--espace-m);
+    align-items: baseline;
+  }
+
+  .fiche--colonnes {
+    display: grid;
+    grid-template-columns: var(--colonnes-4);
+  }
+
+  .fiche--colonnes .fiche__ligne {
+    padding: var(--espace-l) var(--espace-m);
+    border-right: var(--trait-fin) solid var(--filet);
+    border-bottom: none;
+  }
+
+  .fiche--colonnes .fiche__ligne:first-child {
+    padding-left: 0;
+  }
+
+  .fiche--colonnes .fiche__ligne:last-child {
+    border-right: none;
+  }
 }

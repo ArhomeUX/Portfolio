@@ -6,8 +6,8 @@
   left: 0;
   z-index: 1;
   padding: var(--espace-s) var(--espace-m);
-  background: var(--bordeaux);
-  color: var(--ivoire);
+  background: var(--encre);
+  color: var(--papier);
   transform: translateY(-100%);
 }
 

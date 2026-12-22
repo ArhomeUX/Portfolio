@@ -1,4 +1,4 @@
-/* ORGANISME : en-tête (nom, bouton du menu, menu, langues) */
+/* ORGANISME : en-tête (nom à gauche, menu au centre, langues à droite) */
 
 .entete {
   border-bottom: var(--trait-fin) solid var(--filet);
@@ -10,14 +10,13 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--espace-s) var(--espace-m);
-  padding-block: var(--espace-s);
+  padding-block: var(--entete-marge-y);
 }
 
 .entete__nom {
   padding-block: var(--espace-2xs);
-  font-family: var(--police-titre);
   font-size: var(--taille-nom);
-  line-height: var(--interligne-h3);
+  font-weight: var(--graisse-forte);
   text-decoration: none;
 }
 
@@ -28,20 +27,34 @@
   background: none;
   color: inherit;
   font: inherit;
+  font-size: var(--taille-petite);
+  font-weight: var(--graisse-forte);
   cursor: pointer;
 }
 
-.entete__navigation {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--espace-s) var(--espace-l);
-}
-
-/* Petit écran : le menu passe dessous et peut se replier */
+/* Petit écran : le menu passe dessous, en lignes, et peut se replier */
 @media not all and (min-width: 48rem) {
   .entete__navigation {
+    display: grid;
+    gap: var(--espace-m);
     flex-basis: 100%;
+  }
+
+  .entete__navigation .menu {
+    display: grid;
+    border-top: var(--trait-fin) solid var(--filet);
+    color: var(--encre);
+    font-size: var(--taille-menu-ouvert);
+    font-weight: var(--graisse-titre);
+  }
+
+  .entete__navigation .menu a {
+    padding-block: var(--espace-s);
+    border-bottom: var(--trait-fin) solid var(--filet);
+  }
+
+  .entete__navigation .langues > :first-child {
+    padding-left: 0;
   }
 
   .entete--repliable:not(.entete--ouvert) .entete__navigation {
@@ -49,8 +62,26 @@
   }
 }
 
-/* Écran plus large : le bouton ne sert plus */
+/* Écran plus large : trois colonnes, et le bouton ne sert plus */
 @media (min-width: 48rem) {
+  .entete__contenu {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  /* Le menu et les langues se placent directement dans les colonnes */
+  .entete__navigation {
+    display: contents;
+  }
+
+  .entete__nom {
+    justify-self: start;
+  }
+
+  .entete .langues {
+    justify-self: end;
+  }
+
   .entete__bouton {
     display: none;
   }

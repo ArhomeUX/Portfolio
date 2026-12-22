@@ -1,0 +1,57 @@
+/* MOLÉCULE : panneau de couleur, qui met en scène une image ou un contenu */
+
+.panneau {
+  --texte-doux: var(--papier-voile);
+  --texte-accent: var(--terracotta-clair);
+  --filet: var(--papier-filet);
+
+  display: grid;
+  place-items: center;
+  min-height: var(--panneau-hauteur);
+  padding: var(--espace-xl) var(--panneau-marge);
+  background: var(--encre);
+  color: var(--papier);
+}
+
+/* Variantes de couleur */
+.panneau--bleu {
+  background: var(--bleu-nuit);
+}
+
+/* Le terracotta est plus clair : le texte y reste en pleine couleur */
+.panneau--terracotta {
+  --texte-doux: var(--papier);
+
+  background: var(--terracotta-fond);
+}
+
+.panneau--clair {
+  --texte-doux: var(--gris);
+  --texte-accent: var(--terracotta-fonce);
+  --filet: var(--gris-clair);
+
+  background: var(--papier-fonce);
+  color: var(--encre);
+}
+
+/* Contenu du panneau de l'accueil : une étiquette, un dessin, une liste */
+.panneau__motif {
+  width: 100%;
+  max-width: var(--panneau-motif-largeur);
+  margin-block: var(--espace-l);
+}
+
+.panneau__etiquette {
+  justify-self: start;
+}
+
+.panneau__liste {
+  display: grid;
+  grid-template-columns: var(--colonnes-2);
+  gap: var(--espace-2xs) var(--espace-m);
+  width: 100%;
+  padding-top: var(--espace-m);
+  border-top: var(--trait-fin) solid var(--filet);
+  color: var(--texte-doux);
+  font-size: var(--taille-petite);
+}

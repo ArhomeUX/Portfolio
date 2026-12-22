@@ -1,22 +1,39 @@
 /* GABARIT : grand titre et introduction en haut de chaque page */
 
-.ouverture {
-  padding-block: var(--espace-ouverture) var(--espace-section);
-}
-
-.ouverture .numero {
-  margin-bottom: var(--espace-l);
-}
-
-.ouverture__suite {
+.ouverture__texte {
   display: grid;
-  gap: var(--espace-m);
+  align-content: center;
   justify-items: start;
-  margin-top: var(--espace-l);
+  gap: var(--espace-m);
+  padding: var(--ouverture-marge-y) var(--marge-page);
 }
 
+.ouverture__texte .chapeau,
+.ouverture__texte .actions {
+  margin-top: var(--espace-s);
+}
+
+/* Petit écran : le panneau passe dessous et s'aligne sur le texte */
+@media not all and (min-width: 60rem) {
+  .ouverture .panneau {
+    padding-inline: var(--marge-page);
+  }
+}
+
+/* Variante : le texte à gauche, un panneau de couleur à droite */
 @media (min-width: 60rem) {
-  .ouverture__suite {
-    margin-left: var(--decalage-ouverture);
+  .ouverture--panneau {
+    display: grid;
+    grid-template-columns: var(--colonnes-7-5);
+  }
+
+  .ouverture--panneau .ouverture__texte {
+    min-height: var(--ouverture-hauteur);
+    padding-right: var(--espace-xl);
+  }
+
+  /* Dans une étude de cas, la fiche passe sous les deux colonnes */
+  .ouverture--panneau > .fiche {
+    grid-column: 1 / -1;
   }
 }

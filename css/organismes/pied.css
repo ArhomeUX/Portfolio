@@ -1,15 +1,41 @@
-/* ORGANISME : pied de page */
+/* ORGANISME : pied de page sombre */
+
+.pied {
+  --texte-doux: var(--papier-voile);
+  --texte-accent: var(--terracotta-clair);
+  --filet: var(--papier-filet);
+
+  background: var(--encre);
+  color: var(--papier);
+  font-size: var(--taille-petite);
+}
 
 .pied__contenu {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: var(--espace-s) var(--espace-l);
-  padding-block: var(--espace-m);
-  font-size: var(--taille-petite);
+  gap: var(--espace-m) var(--espace-l);
+  padding-block: var(--espace-l);
 }
 
-.pied a {
-  display: inline-block;
+.pied__nom {
+  font-weight: var(--graisse-forte);
+}
+
+.pied__haut {
   padding-block: var(--espace-3xs);
+  border-bottom: var(--trait-fin) solid currentColor;
+  text-decoration: none;
+}
+
+.pied__haut:hover {
+  color: var(--texte-accent);
+}
+
+/* Les liens occupent toute la seconde ligne */
+.pied__navigation {
+  flex-basis: 100%;
+  padding-top: var(--espace-m);
+  border-top: var(--trait-fin) solid var(--filet);
 }

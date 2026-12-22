@@ -1,20 +1,65 @@
-/* MOLÉCULE : étapes numérotées de la démarche */
+/* MOLÉCULE : étapes numérotées de la démarche, séparées par des filets */
 
 .etapes {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--etape-largeur-min)), 1fr));
-  gap: var(--espace-l);
+  border-top: var(--trait-fin) solid var(--filet);
   counter-reset: etape;
 }
 
 .etapes li {
-  display: grid;
-  align-content: start;
-  gap: var(--espace-s);
+  padding-block: var(--etape-marge);
+  border-bottom: var(--trait-fin) solid var(--filet);
   counter-increment: etape;
 }
 
-.etapes h3::before {
-  content: counter(etape) ". ";
-  color: var(--bordeaux);
+.etapes li::before {
+  content: counter(etape, decimal-leading-zero);
+  color: var(--texte-accent);
+  font-size: var(--taille-etiquette);
+}
+
+.etapes h3 {
+  margin-block: var(--etape-ecart-titre) var(--espace-m);
+  font-size: var(--taille-etape);
+}
+
+.etapes p {
+  color: var(--texte-doux);
+  font-size: var(--taille-petite);
+}
+
+/* Écran moyen : deux colonnes */
+@media (min-width: 48rem) {
+  .etapes {
+    grid-template-columns: var(--colonnes-2);
+  }
+
+  .etapes li {
+    padding-inline: var(--etape-marge);
+  }
+
+  .etapes li:nth-child(odd) {
+    padding-left: 0;
+    border-right: var(--trait-fin) solid var(--filet);
+  }
+}
+
+/* Grand écran : quatre colonnes */
+@media (min-width: 60rem) {
+  .etapes {
+    grid-template-columns: var(--colonnes-4);
+  }
+
+  .etapes li {
+    border-right: var(--trait-fin) solid var(--filet);
+    border-bottom: none;
+  }
+
+  .etapes li:nth-child(odd):not(:first-child) {
+    padding-left: var(--etape-marge);
+  }
+
+  .etapes li:last-child {
+    border-right: none;
+  }
 }

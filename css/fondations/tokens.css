@@ -9,46 +9,64 @@
    ========================================================== */
 
 :root {
-  /* --- Couleurs --- */
-  --ivoire: #f7f3ea;
-  --ivoire-fonce: #e9e2d3;
-  --encre: #1f1b18;
-  --encre-douce: #5e554d;
-  --bordeaux: #6e1423;
-  --filet: #cfc5b4;
+  /* --- Couleurs : la palette --- */
+  --papier: #f2f0e9;
+  --papier-fonce: #e8e4da;
+  --encre: #1e1e1b;
+  --gris: #5c5b55;
+  --gris-clair: #cbc7bc;
+  --terracotta: #bc513c;
+  --terracotta-fonce: #8f3527;
+  --terracotta-fond: #a8442f;
+  --terracotta-clair: #e47861;
+  --terracotta-halo: rgb(188 81 60 / 0.18);
+  --bleu-nuit: #173344;
+  --papier-voile: rgb(242 240 233 / 0.72);
+  --papier-filet: rgb(242 240 233 / 0.28);
   --surligneur: #f6df8e;
 
-  /* --- Texte : polices --- */
-  --police-titre: "Newsreader", Georgia, serif;
-  --police-texte: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  /* --- Couleurs : les rôles ---
+     Les blocs à fond coloré changent ces rôles :
+     leur contenu s'adapte alors tout seul. */
+  --texte-doux: var(--gris);
+  --texte-accent: var(--terracotta-fonce);
+  --filet: var(--gris-clair);
+
+  /* --- Texte : police --- */
+  --police: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 
   /* --- Texte : tailles (minimum, taille fluide, maximum) --- */
-  --taille-petite: 0.9375rem;
+  --taille-etiquette: 0.75rem;
+  --taille-petite: 0.875rem;
+  --taille-nom: 1rem;
   --taille-texte: 1.0625rem;
-  --taille-nom: 1.5rem;
-  --taille-chapeau: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
-  --taille-h3: clamp(1.5rem, 1.3rem + 0.9vw, 2.125rem);
-  --taille-h2: clamp(2rem, 1.6rem + 1.8vw, 3.25rem);
-  --taille-h1: clamp(2.625rem, 1.4rem + 5.4vw, 6.25rem);
-  --taille-numero: clamp(4.5rem, 3rem + 7vw, 9rem);
+  --taille-menu-ouvert: 1.25rem;
+  --taille-chapeau: clamp(1.125rem, 1rem + 0.5vw, 1.5rem);
+  --taille-etape: clamp(1.75rem, 1.2rem + 1.2vw, 2.5rem);
+  --taille-h3: clamp(1.875rem, 1.2rem + 2.2vw, 3.5rem);
+  --taille-h2: clamp(2.25rem, 1.5rem + 2.6vw, 4.5rem);
+  --taille-h1: clamp(2.625rem, 1.5rem + 4.4vw, 6rem);
 
   /* --- Texte : graisses --- */
-  --graisse-fine: 300;
   --graisse-normale: 400;
-  --graisse-forte: 600;
+  --graisse-titre: 500;
+  --graisse-etiquette: 600;
+  --graisse-forte: 700;
 
   /* --- Texte : interlignes --- */
-  --interligne-numero: 0.8;
-  --interligne-h1: 1.02;
-  --interligne-h2: 1.1;
-  --interligne-h3: 1.2;
-  --interligne-chapeau: 1.45;
-  --interligne-texte: 1.6;
+  --interligne-h1: 0.98;
+  --interligne-h2: 1;
+  --interligne-h3: 1.04;
+  --interligne-surlignage: 1.25;
+  --interligne-etiquette: 1.5;
+  --interligne-chapeau: 1.55;
+  --interligne-texte: 1.65;
 
   /* --- Texte : espacement entre les lettres --- */
-  --lettres-numero: -0.04em;
-  --lettres-h1: -0.025em;
-  --lettres-h2: -0.015em;
+  --lettres-h1: -0.035em;
+  --lettres-h2: -0.03em;
+  --lettres-h3: -0.025em;
+  --lettres-etiquette: 0.1em;
 
   /* --- Espacements, du plus petit au plus grand --- */
   --espace-3xs: 0.25rem;
@@ -56,51 +74,81 @@
   --espace-xs: 0.625rem;
   --espace-s: 0.75rem;
   --espace-m: 1.5rem;
-  --espace-l: 3rem;
-  --espace-ouverture: clamp(3rem, 8vw, 7rem);
-  --espace-section: clamp(4rem, 2.5rem + 6vw, 8rem);
-  --marge-page: clamp(1.25rem, 5vw, 5rem);
+  --espace-l: 2.625rem;
+  --espace-xl: clamp(3rem, 2.25rem + 3vw, 4.75rem);
+  --espace-cartes: clamp(3.75rem, 2.75rem + 4vw, 6.5rem);
+  --espace-section: clamp(5.5rem, 4.5rem + 4.5vw, 8.25rem);
 
   /* --- Largeurs --- */
   --largeur-site: 90rem;
   --largeur-texte: 42rem;
-  --largeur-chapeau: 36rem;
-  --largeur-titre: 18em;
+  --largeur-chapeau: 38rem;
+  --largeur-titre: 16em;
+
+  /* Marge sur les côtés : elle grandit sur les très grands écrans,
+     pour que le contenu ne dépasse jamais la largeur du site */
+  --marge-page: max(clamp(1.375rem, 5.5vw, 5.5rem), (100vw - var(--largeur-site)) / 2);
+  --marge-bandeau: max(clamp(1.375rem, 11vw, 11.25rem), (100vw - var(--largeur-site)) / 2);
 
   /* --- Traits et contours --- */
   --trait-fin: 1px;
   --soulignement-epais: 2px;
-  --soulignement-ecart: 0.25em;
+  --soulignement-ecart: 0.375em;
   --contour-epaisseur: 3px;
   --contour-ecart: 4px;
   --contour-ecart-interieur: -6px;
 
   /* --- Grilles et proportions --- */
-  --colonnes-5-7: 5fr 7fr;
-  --colonnes-7-5: 7fr 5fr;
-  --decalage-ouverture: 41.666%;
+  --colonnes-5-7: minmax(0, 5fr) minmax(0, 7fr);
+  --colonnes-7-5: minmax(0, 7fr) minmax(0, 5fr);
+  --colonnes-3-9: minmax(0, 3fr) minmax(0, 9fr);
+  --colonnes-2: repeat(2, minmax(0, 1fr));
+  --colonnes-4: repeat(4, minmax(0, 1fr));
   --proportion-image: 4 / 3;
-  --proportion-image-large: 16 / 9;
 
   /* --- Mouvement --- */
-  --duree-courte: 0.2s;
+  --duree-courte: 0.18s;
 
   /* --- Valeurs propres à un composant --- */
-  --bouton-marge-y: 0.875rem;
-  --bouton-marge-x: 1.75rem;
+  --bouton-hauteur: 3.25rem;
+  --bouton-marge-x: 1.375rem;
+  --bouton-deplacement: -2px;
 
+  --entete-marge-y: 1.375rem;
   --entete-bouton-hauteur: 2.75rem;
-  --entete-bouton-marge-x: 1rem;
+  --entete-bouton-marge-x: 0.875rem;
 
-  --fiche-libelle-largeur: 6rem;
-  --etape-largeur-min: 15rem;
+  --fiche-libelle-largeur: 7rem;
+
+  --ouverture-hauteur: 40rem;
+  --ouverture-marge-y: clamp(4.5rem, 3.5rem + 3vw, 6rem);
+
+  --panneau-marge: clamp(1.75rem, 4vw, 4rem);
+  --panneau-hauteur: 24rem;
+  --panneau-motif-largeur: 26rem;
+
+  --carte-hauteur: 35.625rem;
+  --carte-marge: clamp(1.75rem, 5vw, 5.375rem);
+  --numero-haut: 1.625rem;
+  --numero-gauche: 1.75rem;
+
+  --etape-marge: clamp(1.5rem, 2vw, 2.25rem);
+  --etape-ecart-titre: clamp(2rem, 5vw, 4.25rem);
+
+  --point-taille: 0.4375rem;
+  --point-halo: 0.25rem;
+  --point-ecart: 0.625rem;
+
+  --sommaire-numero-largeur: 2.125rem;
+  --sommaire-marge-y: 0.9375rem;
+  --sommaire-haut: 1.75rem;
 
   --surlignage-marge-y: 0.1em;
   --surlignage-marge-x: 0.3em;
 
   --fleche-largeur: 1.25em;
   --fleche-hauteur: 0.75em;
-  --fleche-ecart: 0.5em;
-  --fleche-deplacement: 0.25em;
+  --fleche-ecart: 0.75em;
+  --fleche-deplacement: 0.375em;
   --fleche-dessin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12'%3E%3Cpath d='M0 6h18M13 1l5 5-5 5' fill='none' stroke='%23000' stroke-width='1.75'/%3E%3C/svg%3E");
 }

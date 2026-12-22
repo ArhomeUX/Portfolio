@@ -10,7 +10,7 @@ Il peut être visible publiquement sur GitHub : ne rien y écrire de personnel o
 - **Public** : responsables design (lead, head of design). Ils regardent surtout la démarche, les choix et les apprentissages.
 - **Langues** : français (à la racine) et anglais (dossier `en/`).
 - **Ton** : sobre et précis. Phrases courtes, pas de superlatif.
-- **Style** : éditorial, dans l'esprit d'un catalogue de vente. Drouot.com (élégance) et poucedigital.com (structure) sont des inspirations : ne copier ni leurs polices ni leurs pages.
+- **Style** : très proche de poucedigital.com, à la demande de Mathilde (structure, police Inter, couleurs papier, encre et terracotta). Ne reprendre ni son logo, ni son dessin d'empreinte, ni ses textes, ni ses images.
 
 ## Règles à toujours respecter
 
@@ -64,23 +64,30 @@ Un fichier contient tout son composant : variantes, survol, clavier et adaptatio
 | Atome | Texte pour lecteurs d'écran | `atomes/invisible.css` | `.invisible` | |
 | Atome | Lien « Aller au contenu » | `atomes/evitement.css` | `.evitement` | |
 | Atome | Titre de section | `atomes/titre-section.css` | `.titre-section` | |
+| Atome | Surtitre en capitales | `atomes/surtitre.css` | `.surtitre` | |
+| Atome | Mot mis en valeur dans un grand titre | `atomes/accent-titre.css` | `.accent-titre` | |
+| Atome | Ligne de disponibilité | `atomes/disponibilite.css` | `.disponibilite` | |
 | Atome | Texte d'introduction | `atomes/chapeau.css` | `.chapeau` | |
 | Atome | Numéro de projet | `atomes/numero.css` | `.numero` | |
-| Atome | Bouton | `atomes/bouton.css` | `.bouton` | `--clair` (sur fond bordeaux) |
+| Atome | Bouton | `atomes/bouton.css` | `.bouton` | `--clair` (sur fond terracotta) |
 | Atome | Lien fléché | `atomes/lien-fleche.css` | `.lien-fleche` | |
 | Atome | Texte à compléter | `atomes/a-completer.css` | `.a-completer` | |
-| Molécule | Menu | `molecules/menu.css` | `.menu` | |
+| Molécule | Menu (en-tête et pied de page) | `molecules/menu.css` | `.menu` | |
 | Molécule | Sélecteur de langue | `molecules/langues.css` | `.langues` | |
-| Molécule | Fiche (libellé et valeur) | `molecules/fiche.css` | `.fiche` | |
-| Molécule | Image légendée | `molecules/figure.css` | `.figure` | `--large` |
+| Molécule | Fiche (libellé et valeur) | `molecules/fiche.css` | `.fiche` | `--compacte` (carte projet), `--colonnes` (étude de cas) |
+| Molécule | Image légendée | `molecules/figure.css` | `.figure` | |
+| Molécule | Panneau de couleur | `molecules/panneau.css` | `.panneau` | `--bleu`, `--terracotta`, `--clair` |
+| Molécule | Sommaire d'étude de cas | `molecules/sommaire.css` | `.sommaire` | |
+| Molécule | Bouton et lien côte à côte | `molecules/actions.css` | `.actions` | |
 | Molécule | Étapes | `molecules/etapes.css` | `.etapes` | |
 | Organisme | En-tête | `organismes/entete.css` | `.entete` | `--repliable`, `--ouvert` (ajoutées par `js/main.js`) |
 | Organisme | Liste et carte projet | `organismes/carte-projet.css` | `.liste-projets`, `.carte-projet` | |
-| Organisme | Bandeau bordeaux | `organismes/bandeau.css` | `.bandeau` | |
+| Organisme | Bandeau terracotta | `organismes/bandeau.css` | `.bandeau` | |
 | Organisme | Pied de page | `organismes/pied.css` | `.pied` | |
-| Gabarit | Largeur du site | `gabarits/conteneur.css` | `.conteneur` | |
-| Gabarit | Ouverture de page | `gabarits/ouverture.css` | `.ouverture` | |
-| Gabarit | Section | `gabarits/section.css` | `.section` | `--pleine` |
+| Gabarit | Marges sur les côtés | `gabarits/conteneur.css` | `.conteneur` | |
+| Gabarit | Ouverture de page | `gabarits/ouverture.css` | `.ouverture` | `--panneau` |
+| Gabarit | Section | `gabarits/section.css` | `.section` | `--pleine`, `--sombre` |
+| Gabarit | Corps d'étude de cas | `gabarits/etude.css` | `.etude` | |
 | Gabarit | Colonne de texte | `gabarits/texte.css` | `.texte` | |
 
 ## Organisation des fichiers
@@ -94,6 +101,6 @@ Un fichier contient tout son composant : variantes, survol, clavier et adaptatio
 
 - `css/style.css` : sommaire du style. Les composants sont dans les sous-dossiers de `css/`.
 - `js/main.js` : menu sur téléphone.
-- `fonts/` : polices Newsreader et Instrument Sans, avec leurs licences.
+- `fonts/` : police Inter (droite et italique), avec sa licence.
 - `images/` : visuels du site.
 - `brouillons/` : documents de travail, jamais publiés.

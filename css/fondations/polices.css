@@ -3,15 +3,17 @@
    le CSS n'accepte pas de variable ici. */
 
 @font-face {
-  font-family: "Newsreader";
-  src: url("../../fonts/newsreader.woff2") format("woff2");
-  font-weight: 300 600;
+  font-family: "Inter";
+  src: url("../../fonts/inter.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Instrument Sans";
-  src: url("../../fonts/instrument-sans.woff2") format("woff2");
-  font-weight: 400 600;
+  font-family: "Inter";
+  src: url("../../fonts/inter-italique.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
   font-display: swap;
 }

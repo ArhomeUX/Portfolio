@@ -7,3 +7,10 @@
   -webkit-box-decoration-break: clone;
   color: var(--encre);
 }
+
+/* Dans un titre, les lignes sont serrées : on les écarte
+   pour que le surlignage ne cache pas les lettres */
+:is(h1, h2, h3) .a-completer {
+  padding-block: 0;
+  line-height: var(--interligne-surlignage);
+}

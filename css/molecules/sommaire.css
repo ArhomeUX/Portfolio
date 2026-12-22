@@ -1,0 +1,43 @@
+/* MOLÉCULE : sommaire d'une étude de cas, avec des liens numérotés */
+
+.sommaire {
+  align-self: start;
+}
+
+.sommaire ol {
+  margin-top: var(--espace-m);
+  border-top: var(--trait-fin) solid var(--filet);
+  counter-reset: sommaire;
+}
+
+.sommaire li {
+  border-bottom: var(--trait-fin) solid var(--filet);
+  counter-increment: sommaire;
+}
+
+.sommaire a {
+  display: grid;
+  grid-template-columns: var(--sommaire-numero-largeur) minmax(0, 1fr);
+  padding-block: var(--sommaire-marge-y);
+  color: var(--texte-doux);
+  font-size: var(--taille-petite);
+  text-decoration: none;
+  transition: color var(--duree-courte), padding var(--duree-courte);
+}
+
+.sommaire a::before {
+  content: counter(sommaire, decimal-leading-zero);
+}
+
+.sommaire a:hover {
+  padding-left: var(--espace-2xs);
+  color: var(--texte-accent);
+}
+
+/* Grand écran : le sommaire reste visible pendant la lecture */
+@media (min-width: 60rem) {
+  .sommaire {
+    position: sticky;
+    top: var(--sommaire-haut);
+  }
+}

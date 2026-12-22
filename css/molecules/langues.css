@@ -3,6 +3,8 @@
 .langues {
   display: flex;
   align-items: center;
+  color: var(--texte-doux);
+  font-size: var(--taille-petite);
 }
 
 .langues a,
@@ -10,6 +12,15 @@
   padding: var(--espace-xs) var(--espace-2xs);
 }
 
+.langues a {
+  text-decoration: none;
+}
+
+.langues a:hover {
+  color: var(--texte-accent);
+}
+
 .langues__active {
+  color: var(--encre);
   font-weight: var(--graisse-forte);
 }

@@ -1,34 +1,41 @@
-/* ATOME : bouton */
+/* ATOME : bouton rectangulaire, à angles droits */
 
 .bouton {
-  display: inline-block;
-  padding: var(--bouton-marge-y) var(--bouton-marge-x);
-  border: var(--trait-fin) solid var(--bordeaux);
-  background: var(--bordeaux);
-  color: var(--ivoire);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--bouton-hauteur);
+  padding: var(--espace-2xs) var(--bouton-marge-x);
+  border: var(--trait-fin) solid var(--encre);
+  background: var(--encre);
+  color: var(--papier);
+  font-size: var(--taille-petite);
+  font-weight: var(--graisse-forte);
   text-decoration: none;
+  transition: background var(--duree-courte), color var(--duree-courte), transform var(--duree-courte);
 }
 
 .bouton:hover {
-  background: transparent;
-  color: var(--bordeaux);
+  border-color: var(--terracotta-fonce);
+  background: var(--terracotta-fonce);
+  transform: translateY(var(--bouton-deplacement));
 }
 
 .bouton:focus-visible {
   outline-color: var(--encre);
 }
 
-/* Variante sur fond bordeaux */
+/* Variante sur fond terracotta : un simple contour clair */
 .bouton--clair {
-  border-color: var(--ivoire);
-  background: var(--ivoire);
-  color: var(--bordeaux);
+  border-color: var(--papier);
+  background: transparent;
 }
 
 .bouton--clair:hover {
-  color: var(--ivoire);
+  border-color: var(--papier);
+  background: var(--papier);
+  color: var(--terracotta-fonce);
 }
 
 .bouton--clair:focus-visible {
-  outline-color: var(--ivoire);
+  outline-color: var(--papier);
 }

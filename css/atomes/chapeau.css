@@ -2,7 +2,7 @@
 
 .chapeau {
   max-width: var(--largeur-chapeau);
-  font-family: var(--police-titre);
+  color: var(--texte-doux);
   font-size: var(--taille-chapeau);
   line-height: var(--interligne-chapeau);
 }
