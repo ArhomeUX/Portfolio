@@ -1,0 +1,46 @@
+/* GABARIT : corps d'une étude de cas, sommaire à gauche et sections à droite */
+
+.etude {
+  display: grid;
+  gap: var(--espace-xl);
+  padding: var(--espace-section) var(--marge-page);
+  border-top: var(--trait-fin) solid var(--filet);
+}
+
+.etude__sections {
+  counter-reset: section;
+}
+
+/* Les sections sont déjà dans une colonne : titre au-dessus, sans marge sur les côtés */
+.etude__sections .section {
+  grid-template-columns: minmax(0, 1fr);
+  padding-inline: 0;
+  counter-increment: section;
+}
+
+.etude__sections .section:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.etude__sections .section:last-child {
+  padding-bottom: 0;
+}
+
+/* Le même numéro que dans le sommaire */
+.etude__sections .titre-section::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: var(--espace-m);
+  color: var(--texte-doux);
+  font-size: var(--taille-etiquette);
+  font-weight: var(--graisse-etiquette);
+  line-height: var(--interligne-etiquette);
+  letter-spacing: var(--lettres-etiquette);
+}
+
+@media (min-width: 60rem) {
+  .etude {
+    grid-template-columns: var(--colonnes-3-9);
+  }
+}

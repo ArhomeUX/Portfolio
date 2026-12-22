@@ -37,119 +37,149 @@
   </header>
 
   <main id="contenu" tabindex="-1">
-    <div class="conteneur">
-      <div class="ouverture">
-        <h1>Je conçois des interfaces claires, à partir de l’observation des usages.</h1>
-        <div class="ouverture__suite">
-          <p class="chapeau">Je suis Mathilde, UX designer. Je cherche un poste dans une équipe design.</p>
-          <p><span class="a-completer">[À COMPLÉTER : valider ou réécrire le titre et la phrase ci-dessus, puis préciser le type de poste, la ville et la date de disponibilité]</span></p>
-          <a class="bouton" href="contact.html">Me contacter</a>
+    <div class="ouverture ouverture--panneau">
+      <div class="ouverture__texte">
+        <p class="surtitre">Portfolio · UX designer</p>
+        <p class="disponibilite"><span class="a-completer">[À COMPLÉTER : type de poste, ville et date de disponibilité]</span></p>
+        <h1>Je conçois des interfaces <em class="accent-titre">claires</em>, à partir de l’observation des usages.</h1>
+        <p class="chapeau">Je suis Mathilde, UX designer. Je cherche un poste dans une équipe design.</p>
+        <p><span class="a-completer">[À COMPLÉTER : valider ou réécrire le titre et la phrase ci-dessus]</span></p>
+        <div class="actions">
+          <a class="bouton" href="#projets">Voir les projets</a>
+          <a class="lien-fleche" href="contact.html">Me contacter</a>
         </div>
       </div>
+      <!-- Panneau décoratif : il reprend les étapes détaillées plus bas dans la page -->
+      <div class="panneau" aria-hidden="true">
+        <p class="surtitre panneau__etiquette">Ma démarche</p>
+        <img class="panneau__motif" src="images/motif-accueil.svg" alt="" width="400" height="300">
+        <ul class="panneau__liste">
+          <li>01 · Comprendre</li>
+          <li>02 · Cadrer</li>
+          <li>03 · Concevoir</li>
+          <li>04 · Vérifier</li>
+        </ul>
+      </div>
+    </div>
 
-      <section class="section section--pleine" aria-labelledby="projets">
+    <section class="section section--pleine" aria-labelledby="projets">
+      <div class="section__tete">
+        <p class="surtitre">Études de cas</p>
         <h2 class="titre-section" id="projets">Projets choisis</h2>
-        <ul class="liste-projets">
-          <li>
-            <article class="carte-projet">
+      </div>
+      <ul class="liste-projets">
+        <li>
+          <article class="carte-projet">
+            <div class="panneau">
               <figure class="figure">
                 <div class="figure__vide"><span class="a-completer">[À COMPLÉTER : image de couverture du projet 1]</span></div>
                 <figcaption><span class="a-completer">[À COMPLÉTER : légende de l’image]</span></figcaption>
               </figure>
-              <div class="carte-projet__texte">
-                <p class="numero" aria-hidden="true">01</p>
-                <h3><span class="a-completer">[À COMPLÉTER : nom du projet 1]</span></h3>
-                <p><span class="a-completer">[À COMPLÉTER : une phrase qui dit pour qui, quel problème et quelle réponse]</span></p>
-                <dl class="fiche">
-                  <div class="fiche__ligne">
-                    <dt>Rôle</dt>
-                    <dd><span class="a-completer">[À COMPLÉTER : votre rôle]</span></dd>
-                  </div>
-                  <div class="fiche__ligne">
-                    <dt>Outils</dt>
-                    <dd><span class="a-completer">[À COMPLÉTER : outils utilisés]</span></dd>
-                  </div>
-                </dl>
-                <a class="lien-fleche" href="projet-1.html">Lire l’étude de cas<span class="invisible"> 1</span></a>
-              </div>
-            </article>
-          </li>
-          <li>
-            <article class="carte-projet">
+            </div>
+            <div class="carte-projet__texte">
+              <p class="numero" aria-hidden="true">01</p>
+              <p class="surtitre"><span class="a-completer">[À COMPLÉTER : type de projet et secteur]</span></p>
+              <h3><span class="a-completer">[À COMPLÉTER : nom du projet 1]</span></h3>
+              <p class="carte-projet__resume"><span class="a-completer">[À COMPLÉTER : une phrase qui dit pour qui, quel problème et quelle réponse]</span></p>
+              <dl class="fiche fiche--compacte">
+                <div class="fiche__ligne">
+                  <dt>Rôle</dt>
+                  <dd><span class="a-completer">[À COMPLÉTER : votre rôle]</span></dd>
+                </div>
+                <div class="fiche__ligne">
+                  <dt>Outils</dt>
+                  <dd><span class="a-completer">[À COMPLÉTER : outils utilisés]</span></dd>
+                </div>
+              </dl>
+              <a class="lien-fleche" href="projet-1.html">Lire l’étude de cas<span class="invisible"> 1</span></a>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="carte-projet">
+            <div class="panneau panneau--bleu">
               <figure class="figure">
                 <div class="figure__vide"><span class="a-completer">[À COMPLÉTER : image de couverture du projet 2]</span></div>
                 <figcaption><span class="a-completer">[À COMPLÉTER : légende de l’image]</span></figcaption>
               </figure>
-              <div class="carte-projet__texte">
-                <p class="numero" aria-hidden="true">02</p>
-                <h3><span class="a-completer">[À COMPLÉTER : nom du projet 2]</span></h3>
-                <p><span class="a-completer">[À COMPLÉTER : une phrase qui dit pour qui, quel problème et quelle réponse]</span></p>
-                <dl class="fiche">
-                  <div class="fiche__ligne">
-                    <dt>Rôle</dt>
-                    <dd><span class="a-completer">[À COMPLÉTER : votre rôle]</span></dd>
-                  </div>
-                  <div class="fiche__ligne">
-                    <dt>Outils</dt>
-                    <dd><span class="a-completer">[À COMPLÉTER : outils utilisés]</span></dd>
-                  </div>
-                </dl>
-                <a class="lien-fleche" href="projet-2.html">Lire l’étude de cas<span class="invisible"> 2</span></a>
-              </div>
-            </article>
-          </li>
-          <li>
-            <article class="carte-projet">
+            </div>
+            <div class="carte-projet__texte">
+              <p class="numero" aria-hidden="true">02</p>
+              <p class="surtitre"><span class="a-completer">[À COMPLÉTER : type de projet et secteur]</span></p>
+              <h3><span class="a-completer">[À COMPLÉTER : nom du projet 2]</span></h3>
+              <p class="carte-projet__resume"><span class="a-completer">[À COMPLÉTER : une phrase qui dit pour qui, quel problème et quelle réponse]</span></p>
+              <dl class="fiche fiche--compacte">
+                <div class="fiche__ligne">
+                  <dt>Rôle</dt>
+                  <dd><span class="a-completer">[À COMPLÉTER : votre rôle]</span></dd>
+                </div>
+                <div class="fiche__ligne">
+                  <dt>Outils</dt>
+                  <dd><span class="a-completer">[À COMPLÉTER : outils utilisés]</span></dd>
+                </div>
+              </dl>
+              <a class="lien-fleche" href="projet-2.html">Lire l’étude de cas<span class="invisible"> 2</span></a>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="carte-projet">
+            <div class="panneau panneau--terracotta">
               <figure class="figure">
                 <div class="figure__vide"><span class="a-completer">[À COMPLÉTER : image de couverture du projet 3]</span></div>
                 <figcaption><span class="a-completer">[À COMPLÉTER : légende de l’image]</span></figcaption>
               </figure>
-              <div class="carte-projet__texte">
-                <p class="numero" aria-hidden="true">03</p>
-                <h3><span class="a-completer">[À COMPLÉTER : nom du projet 3]</span></h3>
-                <p><span class="a-completer">[À COMPLÉTER : une phrase qui dit pour qui, quel problème et quelle réponse]</span></p>
-                <dl class="fiche">
-                  <div class="fiche__ligne">
-                    <dt>Rôle</dt>
-                    <dd><span class="a-completer">[À COMPLÉTER : votre rôle]</span></dd>
-                  </div>
-                  <div class="fiche__ligne">
-                    <dt>Outils</dt>
-                    <dd><span class="a-completer">[À COMPLÉTER : outils utilisés]</span></dd>
-                  </div>
-                </dl>
-                <a class="lien-fleche" href="projet-3.html">Lire l’étude de cas<span class="invisible"> 3</span></a>
-              </div>
-            </article>
-          </li>
-        </ul>
-      </section>
+            </div>
+            <div class="carte-projet__texte">
+              <p class="numero" aria-hidden="true">03</p>
+              <p class="surtitre"><span class="a-completer">[À COMPLÉTER : type de projet et secteur]</span></p>
+              <h3><span class="a-completer">[À COMPLÉTER : nom du projet 3]</span></h3>
+              <p class="carte-projet__resume"><span class="a-completer">[À COMPLÉTER : une phrase qui dit pour qui, quel problème et quelle réponse]</span></p>
+              <dl class="fiche fiche--compacte">
+                <div class="fiche__ligne">
+                  <dt>Rôle</dt>
+                  <dd><span class="a-completer">[À COMPLÉTER : votre rôle]</span></dd>
+                </div>
+                <div class="fiche__ligne">
+                  <dt>Outils</dt>
+                  <dd><span class="a-completer">[À COMPLÉTER : outils utilisés]</span></dd>
+                </div>
+              </dl>
+              <a class="lien-fleche" href="projet-3.html">Lire l’étude de cas<span class="invisible"> 3</span></a>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </section>
 
-      <section class="section section--pleine" aria-labelledby="demarche">
+    <section class="section section--pleine section--sombre" aria-labelledby="demarche">
+      <div class="section__tete">
+        <p class="surtitre">En quatre étapes</p>
         <h2 class="titre-section" id="demarche">Ma démarche</h2>
-        <ol class="etapes">
-          <li>
-            <h3>Comprendre</h3>
-            <p><span class="a-completer">[À COMPLÉTER : comment vous observez les usages et recueillez les besoins]</span></p>
-          </li>
-          <li>
-            <h3>Cadrer</h3>
-            <p><span class="a-completer">[À COMPLÉTER : comment vous formulez le problème et fixez les priorités]</span></p>
-          </li>
-          <li>
-            <h3>Concevoir</h3>
-            <p><span class="a-completer">[À COMPLÉTER : comment vous explorez, comparez et choisissez une solution]</span></p>
-          </li>
-          <li>
-            <h3>Vérifier</h3>
-            <p><span class="a-completer">[À COMPLÉTER : comment vous testez vos choix et les corrigez]</span></p>
-          </li>
-        </ol>
-      </section>
-    </div>
+      </div>
+      <ol class="etapes">
+        <li>
+          <h3>Comprendre</h3>
+          <p><span class="a-completer">[À COMPLÉTER : comment vous observez les usages et recueillez les besoins]</span></p>
+        </li>
+        <li>
+          <h3>Cadrer</h3>
+          <p><span class="a-completer">[À COMPLÉTER : comment vous formulez le problème et fixez les priorités]</span></p>
+        </li>
+        <li>
+          <h3>Concevoir</h3>
+          <p><span class="a-completer">[À COMPLÉTER : comment vous explorez, comparez et choisissez une solution]</span></p>
+        </li>
+        <li>
+          <h3>Vérifier</h3>
+          <p><span class="a-completer">[À COMPLÉTER : comment vous testez vos choix et les corrigez]</span></p>
+        </li>
+      </ol>
+    </section>
 
     <section class="bandeau" aria-labelledby="echanger">
-      <div class="conteneur bandeau__contenu">
+      <div class="bandeau__contenu">
+        <p class="surtitre">Contact</p>
         <h2 class="titre-section" id="echanger">Parlons de votre équipe et de vos projets.</h2>
         <a class="bouton bouton--clair" href="contact.html">Me contacter</a>
       </div>
@@ -159,8 +189,15 @@
   <!-- Pied de page : identique sur toutes les pages -->
   <footer class="pied">
     <div class="conteneur pied__contenu">
-      <p>Mathilde, UX designer</p>
-      <a href="#contenu">Revenir en haut</a>
+      <p class="pied__nom">Mathilde, UX designer</p>
+      <a class="pied__haut" href="#contenu">Revenir en haut</a>
+      <nav class="pied__navigation" aria-label="Pied de page">
+        <ul class="menu">
+          <li><a href="index.html#projets">Projets</a></li>
+          <li><a href="a-propos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
     </div>
   </footer>
 </body>

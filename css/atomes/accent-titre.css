@@ -1,0 +1,8 @@
+/* ATOME : mot mis en valeur dans un grand titre.
+   Réservé aux grands textes : la couleur est trop claire pour un petit texte. */
+
+.accent-titre {
+  color: var(--terracotta);
+  font-style: italic;
+  font-weight: var(--graisse-normale);
+}

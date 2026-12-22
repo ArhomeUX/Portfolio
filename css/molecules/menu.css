@@ -1,20 +1,26 @@
-/* MOLÉCULE : liens du menu principal */
+/* MOLÉCULE : liste de liens (menu principal et pied de page) */
 
 .menu {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 var(--espace-m);
+  gap: 0 var(--espace-l);
+  color: var(--texte-doux);
+  font-size: var(--taille-petite);
 }
 
 .menu a {
   display: block;
   padding-block: var(--espace-xs);
   text-decoration: none;
+  transition: color var(--duree-courte);
 }
 
-.menu a:hover,
+.menu a:hover {
+  color: var(--texte-accent);
+}
+
 .menu a[aria-current] {
+  color: var(--encre);
   text-decoration: underline;
-  text-decoration-color: var(--bordeaux);
-  text-decoration-thickness: var(--soulignement-epais);
+  text-decoration-thickness: var(--trait-fin);
 }

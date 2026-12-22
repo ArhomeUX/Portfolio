@@ -1,10 +1,8 @@
-/* ATOME : numéro de projet, comme un numéro de lot */
+/* ATOME : numéro de projet, petit et discret */
 
 .numero {
-  color: var(--bordeaux);
-  font-family: var(--police-titre);
-  font-size: var(--taille-numero);
-  font-weight: var(--graisse-fine);
-  line-height: var(--interligne-numero);
-  letter-spacing: var(--lettres-numero);
+  color: var(--texte-doux);
+  font-size: var(--taille-etiquette);
+  line-height: var(--interligne-etiquette);
+  letter-spacing: var(--lettres-etiquette);
 }

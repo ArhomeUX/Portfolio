@@ -1,0 +1,10 @@
+/* ATOME : surtitre, petite ligne en capitales au-dessus d'un titre */
+
+.surtitre {
+  color: var(--texte-accent);
+  font-size: var(--taille-etiquette);
+  font-weight: var(--graisse-etiquette);
+  line-height: var(--interligne-etiquette);
+  letter-spacing: var(--lettres-etiquette);
+  text-transform: uppercase;
+}

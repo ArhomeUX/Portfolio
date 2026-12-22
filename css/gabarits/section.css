@@ -3,22 +3,34 @@
 .section {
   display: grid;
   gap: var(--espace-l);
-  padding-block: var(--espace-section);
+  padding: var(--espace-section) var(--marge-page);
   border-top: var(--trait-fin) solid var(--filet);
+}
+
+/* Surtitre et titre, groupés en haut d'une section */
+.section__tete {
+  display: grid;
+  gap: var(--espace-m);
 }
 
 /* Variante : une seule colonne */
 .section--pleine {
   grid-template-columns: minmax(0, 1fr);
+  gap: var(--espace-xl);
+}
+
+/* Variante : fond sombre */
+.section--sombre {
+  --texte-doux: var(--papier-voile);
+  --texte-accent: var(--terracotta-clair);
+  --filet: var(--papier-filet);
+
+  background: var(--encre);
+  color: var(--papier);
 }
 
 @media (min-width: 60rem) {
   .section:not(.section--pleine) {
     grid-template-columns: var(--colonnes-5-7);
-    gap: 0;
-  }
-
-  .section:not(.section--pleine) > .titre-section {
-    padding-right: var(--espace-l);
   }
 }

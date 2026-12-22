@@ -1,7 +1,5 @@
-/* GABARIT : largeur maximale du site et marges sur les côtés */
+/* GABARIT : marges sur les côtés, à l'intérieur d'un bloc en pleine largeur */
 
 .conteneur {
-  max-width: var(--largeur-site);
-  margin-inline: auto;
   padding-inline: var(--marge-page);
 }

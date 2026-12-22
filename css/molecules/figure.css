@@ -10,7 +10,7 @@
 
 .figure figcaption {
   margin-top: var(--espace-s);
-  color: var(--encre-douce);
+  color: var(--texte-doux);
   font-size: var(--taille-petite);
 }
 
@@ -20,15 +20,7 @@
   place-items: center;
   aspect-ratio: var(--proportion-image);
   padding: var(--espace-m);
-  background: var(--ivoire-fonce);
+  border: var(--trait-fin) solid var(--filet);
+  font-size: var(--taille-petite);
   text-align: center;
-}
-
-/* Variante : grande image en haut d'une étude de cas */
-.figure--large {
-  margin-bottom: var(--espace-section);
-}
-
-.figure--large .figure__vide {
-  aspect-ratio: var(--proportion-image-large);
 }

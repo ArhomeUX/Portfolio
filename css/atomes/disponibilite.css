@@ -1,0 +1,20 @@
+/* ATOME : ligne de disponibilité, précédée d'un point de couleur */
+
+.disponibilite {
+  display: flex;
+  align-items: baseline;
+  gap: var(--point-ecart);
+  color: var(--texte-doux);
+  font-size: var(--taille-petite);
+}
+
+.disponibilite::before {
+  content: "";
+  flex: none;
+  width: var(--point-taille);
+  height: var(--point-taille);
+  margin-left: var(--point-halo);
+  border-radius: 100%;
+  background: var(--terracotta);
+  box-shadow: 0 0 0 var(--point-halo) var(--terracotta-halo);
+}

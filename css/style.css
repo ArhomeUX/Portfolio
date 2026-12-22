@@ -16,8 +16,11 @@
 @import url("atomes/invisible.css");
 @import url("atomes/evitement.css");
 @import url("atomes/titre-section.css");
+@import url("atomes/surtitre.css");
+@import url("atomes/accent-titre.css");
 @import url("atomes/chapeau.css");
 @import url("atomes/numero.css");
+@import url("atomes/disponibilite.css");
 @import url("atomes/bouton.css");
 @import url("atomes/lien-fleche.css");
 @import url("atomes/a-completer.css");
@@ -27,6 +30,9 @@
 @import url("molecules/langues.css");
 @import url("molecules/fiche.css");
 @import url("molecules/figure.css");
+@import url("molecules/panneau.css");
+@import url("molecules/sommaire.css");
+@import url("molecules/actions.css");
 @import url("molecules/etapes.css");
 
 /* Organismes : les grands blocs de page */
@@ -39,4 +45,5 @@
 @import url("gabarits/conteneur.css");
 @import url("gabarits/ouverture.css");
 @import url("gabarits/section.css");
+@import url("gabarits/etude.css");
 @import url("gabarits/texte.css");

@@ -26,9 +26,9 @@ ol {
 }
 
 body {
-  background: var(--ivoire);
+  background: var(--papier);
   color: var(--encre);
-  font-family: var(--police-texte);
+  font-family: var(--police);
   font-size: var(--taille-texte);
   line-height: var(--interligne-texte);
 }
@@ -36,15 +36,13 @@ body {
 h1,
 h2,
 h3 {
-  font-family: var(--police-titre);
-  font-weight: var(--graisse-normale);
+  font-weight: var(--graisse-titre);
   text-wrap: balance;
   overflow-wrap: break-word;
 }
 
 h1 {
   font-size: var(--taille-h1);
-  font-weight: var(--graisse-fine);
   line-height: var(--interligne-h1);
   letter-spacing: var(--lettres-h1);
 }
@@ -58,6 +56,7 @@ h2 {
 h3 {
   font-size: var(--taille-h3);
   line-height: var(--interligne-h3);
+  letter-spacing: var(--lettres-h3);
 }
 
 img {

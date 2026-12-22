@@ -1,13 +1,19 @@
-/* ORGANISME : bandeau bordeaux (contact ou projet suivant) */
+/* ORGANISME : bandeau terracotta (contact ou projet suivant) */
 
 .bandeau {
-  background: var(--bordeaux);
-  color: var(--ivoire);
+  --texte-accent: var(--papier);
+
+  background: var(--terracotta-fond);
+  color: var(--papier);
 }
 
 .bandeau__contenu {
   display: grid;
   justify-items: start;
-  gap: var(--espace-l);
-  padding-block: var(--espace-section);
+  gap: var(--espace-m);
+  padding: var(--espace-section) var(--marge-bandeau);
+}
+
+.bandeau .bouton {
+  margin-top: var(--espace-m);
 }
